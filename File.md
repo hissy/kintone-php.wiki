@@ -8,12 +8,10 @@
 $pointer  = $_FILES['upload_file']['tmp_name'];
 $name     = $_FILES['upload_file']['name'];
 $postfile = new \GuzzleHttp\Post\PostFile('file', fopen($pointer, 'r'), $name);
-
 $request  = new \Kintone\Request($subdomain,$apitoken);
-$uploader = new \Kintone\File\File($request);
 
 // ファイルをアップロード
-$res = $uploader->postFile($postfile);
+$res = (new \Kintone\File\File($request))->postFile($postfile);
 if ($res->isSuccess()) {
     // ファイルキーの取得
     $res->getFileKey();
