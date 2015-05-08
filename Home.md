@@ -55,11 +55,17 @@ URIごとにショートカット用のクラスが用意されています。�
 
 ```php
 $appID = 1;
-$app = new \Kintone\App($request);
+$app = new \Kintone\App\App($request);
 $res = $app->getByID($appID);
 if ($res->isSuccess()) {
     echo $res->getName();
 }
+```
+
+メソッドチェインを用いてさらに簡略に記述することもできます。
+
+```php
+echo (new \Kintone\App\App(new \Kintone\Request($subdomain,$apitoken)))->getByID(1)->getName();
 ```
 
 その他のクラスについては、各Wikiページをご覧ください。
