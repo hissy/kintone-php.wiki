@@ -71,7 +71,3 @@ echo (new \Kintone\App\App(new \Kintone\Request($subdomain,$apitoken)))->getByID
 ```
 
 その他のクラスについては、各Wikiページをご覧ください。
-
-## Kintone APIの詳細は公式ドキュメントをご覧ください
-
-https://cybozudev.zendesk.com/hc/ja/categories/200147600-kintone-API
