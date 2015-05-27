@@ -6,8 +6,8 @@
 
 ### Guzzle のドキュメント
 
-* [Quickstart](http://guzzle.readthedocs.org/en/v5/quickstart.html)
-* [Streams](http://guzzle.readthedocs.org/en/v5/streams.html)
+* [Quickstart](http://guzzle.readthedocs.org/en/5.3/quickstart.html)
+* [Streams](http://guzzle.readthedocs.org/en/5.3/streams.html)
 
 ```
 // Kintone にアップロードする場合、name属性は 'file' 固定になります
