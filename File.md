@@ -4,8 +4,6 @@
 
 ファイルの送信には `\GuzzleHttp\Psr7\UploadedFile` インスタンスの作成が必要です。このクラスはファイルシステムに依存しないインターフェースを提供します。
 
-### Guzzle のドキュメント
-
 ```
 $file = new UploadedFile(
     __DIR__ . '/SamplePDFFile.pdf',
