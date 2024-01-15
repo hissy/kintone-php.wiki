@@ -9,9 +9,7 @@ $appID = 1;
 $recordID = 1;
 $res = (new \Kintone\Record\Record($request))->getByID($appID,$recordID);
 
-if ($res->isSuccess()) {
-    $record = $res->getRecord();
-}
+$record = $res->getRecord();
 ```
 
 ## レコードの登録
