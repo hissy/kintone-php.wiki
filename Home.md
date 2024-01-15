@@ -11,7 +11,7 @@ $apitoken  = 'BuBNIwbRRaUvr33nWXcfUZ5VhaFsJxN0xH4NPN92';
 $request = new \Kintone\Request($subdomain,$apitoken);
 ```
 
-作成した `\Kintone\Request` インスタンスを `\Kintone\Object` インスタンスに渡すことで、APIとのやりとりが可能になります。APIの指定は、`setCommand()` メソッドで行ないます。APIのURIが
+作成した `\Kintone\Request` インスタンスを `\Kintone\Base` インスタンスに渡すことで、APIとのやりとりが可能になります。APIの指定は、`setResource()` メソッドで行ないます。APIのURIが
 
 ```
 https://(サブドメイン名).cybozu.com/k/v1/app.json
@@ -21,7 +21,7 @@ https://(サブドメイン名).cybozu.com/k/v1/app.json
 
 リクエストヘッダはSDKが処理しますので、気にする必要はありません。
 
-リクエストボディは配列で指定します。リクエストは `get()` メソッドまたは `post()` メソッドで行ないます（その他は未実装です）。
+リクエストボディは配列で指定します。
 
 ```php
 $obj = new \Kintone\Object($request);
@@ -32,25 +32,17 @@ $appID = 1;
 $res = $obj->get(['id' => $appID]);
 ```
 
-リクエストが成功したかどうか（レスポンスコードが200かどうか）は `isSuccess()` で確認できます。失敗した場合は、ステータスコードとメッセージを取得できます。
+APIのリクエストに失敗した場合は、 `GuzzleException` クラスの例外が発生します。
 
 レスポンスからプロパティを取得するには、`getValue()` メソッドを使います。プロパティ名の先頭を大文字にして先頭に `get` を追加した短縮メソッドでも取得できます。
 
 ```php
-// リクエストが成功したかどうか
-if ($res->isSuccess()) {
-    // アプリ名 "name" の表示
-    echo $res->getValue('name');
-    // この書き方でも "name" プロパティの値を取得できる
-    echo $res->getName();
-    // アプリの説明 "description" の表示
-    echo $res->getDescription();
-} else {
-    // ステータスコードの表示
-    echo $res->getStatusCode();
-    // エラーメッセージの表示
-    echo $res->getMessage();
-}
+// アプリ名 "name" の表示
+echo $res->getValue('name');
+// この書き方でも "name" プロパティの値を取得できる
+echo $res->getName();
+// アプリの説明 "description" の表示
+echo $res->getDescription();
 ```
 
 URIごとにショートカット用のクラスが用意されています。アプリ情報の取得であれば `\Kintone\App\App` クラスです。
@@ -59,9 +51,7 @@ URIごとにショートカット用のクラスが用意されています。�
 $appID = 1;
 $app = new \Kintone\App\App($request);
 $res = $app->getByID($appID);
-if ($res->isSuccess()) {
-    echo $res->getName();
-}
+$res->getName();
 ```
 
 メソッドチェインを用いてさらに簡略に記述することもできます。
