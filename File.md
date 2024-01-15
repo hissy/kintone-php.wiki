@@ -16,7 +16,7 @@ $file = new UploadedFile(
 );
 
 // ファイルをアップロード
-$res = (new \Kintone\File\File($request))->postFile($postfile);
+$res = (new \Kintone\File\File($request))->postFile($file);
 
 // ファイルキーの取得
 $res->getFileKey();
